@@ -1,4 +1,9 @@
 #!/bin/bash
+#SBATCH --account=PAS2880
+#SBATCH --cpus-per-task=8
+#SBATCH --time=30
+#SBATCH --mail-type=FAIL
+#SBATCH --output=slurm-trimgalore-%j.out
 set -euo pipefail
 
 # Constants
@@ -25,6 +30,7 @@ apptainer exec "$TRIMGALORE_CONTAINER" \
     trim_galore \
     --paired \
     --fastqc \
+    --cores 8\
     --output_dir "$outdir" \
     "$R1" \
     "$R2"

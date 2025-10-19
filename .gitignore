@@ -1,0 +1,4 @@
+results/
+slurm-*.out
+*.html
+*.zip
